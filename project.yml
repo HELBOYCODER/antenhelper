@@ -1,0 +1,55 @@
+name: AntenHelper
+options:
+  bundleIdPrefix: ir.antenhelper
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  xcodeVersion: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    CODE_SIGN_IDENTITY: ""
+    DEVELOPMENT_TEAM: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    SWIFT_STRICT_CONCURRENCY: minimal
+    ENABLE_BITCODE: NO
+targets:
+  AntenHelper:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: AntenHelper
+        excludes:
+          - "Info.plist"
+    info:
+      path: AntenHelper/Info.plist
+      properties:
+        CFBundleDisplayName: آنتن‌یار
+        CFBundleName: AntenHelper
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        UIRequiresFullScreen: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
+        NSLocalNetworkUsageDescription: "آنتن‌یار برای تحویل پروفایل‌های .mobileconfig به Safari یک سرور محلی روی 127.0.0.1 اجرا می‌کند. این سرور فقط روی خود گوشی در دسترس است."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ir.antenhelper.app
+        PRODUCT_NAME: AntenHelper
+        INFOPLIST_FILE: AntenHelper/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SWIFT_OPTIMIZATION_LEVEL: "-O"
+        SWIFT_COMPILATION_MODE: wholemodule
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
