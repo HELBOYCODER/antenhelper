@@ -1,8 +1,17 @@
 import Foundation
 import Network
 import Combine
+import UIKit
 
-/// سرور محلی HTTP روی 127.0.0.1 با پورت آزاد برای تحویل پروفایل‌های .mobileconfig به Safari
+/// سرور محلی HTTP روی 127.0.0.1 با پورت آزاد.
+/// پروفایل را در لحظه از `ProfileBuilder` (روی دادهٔ زندهٔ Carriers.json) می‌سازد و با
+/// `Content-Type: application/x-apple-aspen-config` به Safari تحویل می‌دهد.
+///
+/// نکته‌های مهم iOS که در نسخهٔ ۱٫۰٫۱ اصلاح شدند:
+/// - هدر `Content-Disposition: attachment` حذف شد؛ Safari با این هدر فایل را «دانلود» می‌کند
+///   (در «فایل‌ها» می‌نشیند) و به Settings نمی‌فرستد. برای پیشنهاد نصب پروفایل فقط MIME درست لازم است.
+/// - وقتی با `openURL` به Safari می‌رویم، اپ به پس‌زمینه می‌رود و iOS سرور محلی را معلق می‌کند؛
+///   از `beginBackgroundTask` استفاده می‌شود تا سرور چند ده ثانیه زنده بماند و Safari پاسخ را بگیرد.
 final class ProfileServer: ObservableObject {
     @Published private(set) var isRunning = false
     @Published private(set) var port: UInt16?
@@ -12,6 +21,7 @@ final class ProfileServer: ObservableObject {
     private var listener: NWListener?
     private let queue = DispatchQueue(label: "ir.antenhelper.profile-server")
     private var usingLoopbackConstraint = false
+    private var backgroundTask: UIBackgroundTaskIdentifier = .invalid
 
     var baseURL: URL? {
         guard let port else { return nil }
@@ -113,6 +123,7 @@ final class ProfileServer: ObservableObject {
         DispatchQueue.main.async {
             self.isRunning = false
             self.port = nil
+            self.endBackgroundKeepAlive()
         }
     }
 
@@ -125,6 +136,28 @@ final class ProfileServer: ObservableObject {
         }
         return url(for: carrier)
     }
+
+    // MARK: - زنده نگه داشتن سرور وقتی اپ به پس‌زمینه می‌رود (Safari باز است)
+
+    func beginBackgroundKeepAlive(seconds: TimeInterval = 30) {
+        DispatchQueue.main.async {
+            self.endBackgroundKeepAlive()
+            self.backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "ir.antenhelper.profile-delivery") { [weak self] in
+                DispatchQueue.main.async { self?.endBackgroundKeepAlive() }
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { [weak self] in
+                self?.endBackgroundKeepAlive()
+            }
+        }
+    }
+
+    func endBackgroundKeepAlive() {
+        guard backgroundTask != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(backgroundTask)
+        backgroundTask = .invalid
+    }
+
+    // MARK: - HTTP
 
     private func handle(_ connection: NWConnection) {
         connection.start(queue: queue)
@@ -157,8 +190,7 @@ final class ProfileServer: ObservableObject {
             )
         }
 
-        guard let carrier = CarrierCatalog.all.first(where: { $0.fileName == name }),
-              let body = Self.profileData(for: carrier) else {
+        guard let carrier = CarrierCatalog.all.first(where: { $0.fileName == name }) else {
             return httpResponse(
                 status: "404 Not Found",
                 contentType: "text/plain; charset=utf-8",
@@ -167,14 +199,18 @@ final class ProfileServer: ObservableObject {
             )
         }
 
+        // پروفایل در لحظه و فقط از روی دادهٔ زندهٔ Carriers.json ساخته می‌شود
+        let body = Self.profileData(for: carrier)
+
         DispatchQueue.main.async {
             self.requestCount += 1
         }
 
+        // هدر Content-Disposition عمداً فرستاده نمی‌شود (attachment = دانلود ساده در Safari به‌جای پیشنهاد نصب پروفایل)
         return httpResponse(
             status: "200 OK",
             contentType: "application/x-apple-aspen-config",
-            extraHeaders: ["Content-Disposition: attachment; filename=\"\(carrier.fileName)\""],
+            extraHeaders: [],
             body: body
         )
     }
@@ -199,6 +235,7 @@ final class ProfileServer: ObservableObject {
         for carrier in CarrierCatalog.all {
             rows += "<li><a href=\"/\(carrier.fileName)\">\(carrier.faName) — PLMN \(carrier.plmn) — APN \(carrier.apn)</a></li>"
         }
+        let updated = CarrierCatalog.updatedAtFa
         let html = """
         <!DOCTYPE html>
         <html lang="fa" dir="rtl"><head><meta charset="utf-8">
@@ -206,23 +243,17 @@ final class ProfileServer: ObservableObject {
         <title>آنتن‌یار — سرور محلی پروفایل</title>
         <style>body{font-family:-apple-system,'Vazirmatn',sans-serif;padding:24px;background:#0b1220;color:#f1f5f9}a{color:#34d399}li{margin:12px 0;font-size:18px}</style>
         </head><body>
-        <h1>آنتن‌یار — پروفایل‌های آماده</h1>
-        <p>این سرور فقط روی 127.0.0.1 خود گوشی اجراست و به اینترنت نیاز ندارد.</p>
+        <h1>آنتن‌یار — پروفایل‌های ساخته‌شده در لحظه</h1>
+        <p>این سرور فقط روی 127.0.0.1 خود گوشی اجراست و به اینترنت نیاز ندارد. دادهٔ اپراتورها: \(updated)</p>
         <ul>\(rows)</ul>
+        <p>بعد از زدن «Allow»، به Settings → Profile Downloaded برو و ظرف ۸ دقیقه Install را بزن.</p>
         </body></html>
         """
         return Data(html.utf8)
     }
 
-    /// خواندن فایل .mobileconfig از باندل اپ
-    static func profileData(for carrier: CarrierProfile) -> Data? {
-        guard let url = Bundle.main.url(forResource: carrier.resourceName, withExtension: "mobileconfig") else {
-            return nil
-        }
-        return try? Data(contentsOf: url)
-    }
-
-    static func bundledProfileExists(for carrier: CarrierProfile) -> Bool {
-        Bundle.main.url(forResource: carrier.resourceName, withExtension: "mobileconfig") != nil
+    /// ساخت پروفایل از روی دادهٔ زندهٔ اپراتور (بدون فایل باندل‌شده)
+    static func profileData(for carrier: CarrierProfile) -> Data {
+        ProfileBuilder.build(for: carrier)
     }
 }

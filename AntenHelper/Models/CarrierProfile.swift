@@ -1,40 +1,108 @@
 import SwiftUI
+import Foundation
 
-/// یک اپراتور ایرانی به‌همراه پروفایل تمیز .mobileconfig داخلی اپ.
-/// داده‌های شبکه (MCC/MNC/PLMN/VoLTE/Band) بر پایهٔ جدول زندهٔ اپراتورهای ایران (MCC 432) — آذر/دی ۱۴۰۵.
-struct CarrierProfile: Identifiable, Hashable {
+/// یک منبع داده‌ای برای رکورد اپراتور (سایت اپراتور، ویکی‌پدیا، گزارش‌ها).
+struct CarrierSource: Decodable, Hashable {
+    let title: String
+    let url: String
+
+    var link: URL? { URL(string: url) }
+}
+
+/// یک اپراتور ایرانی به‌همراه دادهٔ زنده‌اش.
+/// همهٔ مقادیر از `Resources/Carriers.json` بارگذاری می‌شوند و پروفایل `.mobileconfig`
+/// در لحظه توسط `ProfileBuilder` از روی همین داده ساخته می‌شود (هیچ فایل آماده‌ای در اپ نیست).
+struct CarrierProfile: Identifiable, Hashable, Decodable {
     let id: String
     let faName: String
     let enName: String
-    let apn: String
-    let apnAlias: String?
-    let auth: String
-    let protocolLabel: String
-    let attachAPN: String?
-    let fileName: String
-    let resourceName: String
-    let profileUUID: String
-    let icon: String
-    let accentHex: UInt32
+    let operatorName: String?
+    let kind: String?              // MNO / MVNO
+    let hostedOn: String?
 
-    // جدول زندهٔ اپراتورهای ایران (MCC 432)
+    // شبکه (MCC 432)
     let mcc: String
     let mnc: String
     let networkCode: String?
-    let bands: String?
+
+    // تنظیمات APN
+    let apn: String
+    let apnAlias: String?
+    let username: String?
+    let password: String?
+    let auth: String
+    let allowedProtocolMask: Int
+    let protocolNote: String?
+    let attachAPN: String?
+    let attachAuth: String?
+
+    // IMS / VoLTE / باندها
+    let imsAPN: String?
     let volte: String?
-    let ims: String?
+    let bands: String?
+    let technologies: String?
+
+    // نمایش
+    let icon: String
+    let accentHex: String
     let extra: String?
 
+    // شناسه‌های ثابت و اختصاصی آنتن‌یار برای این اپراتور
+    let profileUUID: String
+    let cellularUUID: String
+    let updatedAt: String
+    let sources: [CarrierSource]?
+
     var accent: Color { Color(hex: accentHex) }
+    /// نام قدیمیِ فیلد برای سازگاری با DashboardView
+    var ims: String? { imsAPN }
     var hasAttachAPN: Bool { attachAPN != nil }
     var plmn: String { "\(mcc)-\(mnc)" }
     var mncNumber: Int { Int(mnc) ?? -1 }
+    var shortUUID: String { String(profileUUID.prefix(8)) }
+    var fileName: String { "antenhelper-\(id).mobileconfig" }
+
     var apnDisplay: String {
-        if let apnAlias { return "\(apn) · \(apnAlias)" }
+        if let apnAlias, !apnAlias.isEmpty { return "\(apn) · \(apnAlias)" }
         return apn
     }
-    var shortUUID: String { String(profileUUID.prefix(8)) }
+
+    var protocolLabel: String {
+        switch allowedProtocolMask {
+        case 1: return "IPv4"
+        case 2: return "IPv6"
+        default: return "IPv4 + IPv6"
+        }
+    }
+
+    var sourceList: [CarrierSource] { sources ?? [] }
+}
+
+/// اپراتورهای دیگر با MCC 432 که دادهٔ کافی برای ساخت پروفایل ندارند (برای شفافیت در جدول می‌آیند).
+struct NetworkRecord: Identifiable, Hashable, Decodable {
+    let id: String
+    let faName: String
+    let enName: String
+    let mcc: String
+    let mnc: String
+    let kind: String?
+    let hostedOn: String?
+    let note: String?
+    let sources: [CarrierSource]?
+
+    var plmn: String { "\(mcc)-\(mnc)" }
+    var sourceList: [CarrierSource] { sources ?? [] }
+}
+
+/// ساختار فایل `Carriers.json`
+struct CarrierDatabaseFile: Decodable {
+    let schemaVersion: Int
+    let generatedAt: String
+    let updatedAtFa: String
+    let region: String?
+    let note: String?
+    let carriers: [CarrierProfile]
+    let otherNetworks: [NetworkRecord]?
 }
 
 extension Color {
@@ -47,145 +115,49 @@ extension Color {
             opacity: 1.0
         )
     }
+
+    /// مثال: "159A6A"
+    init(hex: String) {
+        let cleaned = hex.trimmingCharacters(in: CharacterSet(charactersIn: "# "))
+        var value: UInt64 = 0
+        Scanner(string: cleaned).scanHexInt64(&value)
+        self.init(hex: UInt32(value & 0xFFFFFF))
+    }
 }
 
 enum CarrierCatalog {
-    /// تمام ۶ پروفایل تمیز از مخزن AmyraxVPN-Main/anten (iRegister 1.1)
-    /// فایل‌های .mobileconfig عیناً همان فایل‌های منتشرشده هستند و تغییر نکرده‌اند.
-    static let all: [CarrierProfile] = [
-        CarrierProfile(
-            id: "mci",
-            faName: "همراه اول",
-            enName: "MCI · Hamrah Aval",
-            apn: "mcinet",
-            apnAlias: nil,
-            auth: "PAP",
-            protocolLabel: "IPv4 + IPv6",
-            attachAPN: nil,
-            fileName: "anten-mci.mobileconfig",
-            resourceName: "anten-mci",
-            profileUUID: "4B59EA92-FAC5-4C8C-98DD-1B6E4A5EA61B",
-            icon: "antenna.radiowaves.left.and.right",
-            accentHex: 0x159A6A,
-            mcc: "432",
-            mnc: "11",
-            networkCode: "IRN11",
-            bands: nil,
-            volte: nil,
-            ims: nil,
-            extra: "دوپروتکله IPv4/IPv6، بدون AttachAPN، احراز هویت PAP"
-        ),
-        CarrierProfile(
-            id: "irancell",
-            faName: "ایرانسل",
-            enName: "MTN Irancell",
-            apn: "mtnirancell",
-            apnAlias: nil,
-            auth: "PAP",
-            protocolLabel: "IPv4",
-            attachAPN: "mtnirancell",
-            fileName: "anten-irancell.mobileconfig",
-            resourceName: "anten-irancell",
-            profileUUID: "6591CE53-EAB8-4D5F-9187-9F8E3B07E66C",
-            icon: "antenna.radiowaves.left.and.right",
-            accentHex: 0xE0A100,
-            mcc: "432",
-            mnc: "35",
-            networkCode: "IRNMI",
-            bands: "LTE 1800 / 2600 / 3500",
-            volte: "تأییدشده (Dec 2026)",
-            ims: nil,
-            extra: "IPv4 همراه AttachAPN، احراز هویت PAP"
-        ),
-        CarrierProfile(
-            id: "rightel",
-            faName: "رایتل",
-            enName: "Rightel",
-            apn: "rightel",
-            apnAlias: "RighTel",
-            auth: "PAP",
-            protocolLabel: "IPv4 + IPv6",
-            attachAPN: nil,
-            fileName: "anten-rightel.mobileconfig",
-            resourceName: "anten-rightel",
-            profileUUID: "38EB3FBA-2851-4FB0-8DDC-0470FC5860B0",
-            icon: "antenna.radiowaves.left.and.right",
-            accentHex: 0x7C4DFF,
-            mcc: "432",
-            mnc: "20",
-            networkCode: "IRNTT",
-            bands: nil,
-            volte: nil,
-            ims: nil,
-            extra: "APN رسمی RighTel (در پروفایل: rightel)"
-        ),
-        CarrierProfile(
-            id: "shatel",
-            faName: "شاتل موبایل",
-            enName: "Shatel Mobile · 0998",
-            apn: "shatelmobile",
-            apnAlias: nil,
-            auth: "PAP",
-            protocolLabel: "IPv4 + IPv6",
-            attachAPN: nil,
-            fileName: "anten-shatel.mobileconfig",
-            resourceName: "anten-shatel",
-            profileUUID: "C66F2AD3-43FE-497E-8797-0816EB5AA825",
-            icon: "antenna.radiowaves.left.and.right",
-            accentHex: 0x0097A7,
-            mcc: "432",
-            mnc: "08",
-            networkCode: nil,
-            bands: nil,
-            volte: nil,
-            ims: "SHM-IMS",
-            extra: "APN و Username: shatelmobile"
-        ),
-        CarrierProfile(
-            id: "samantel",
-            faName: "سامانتل",
-            enName: "Samantel",
-            apn: "samantel",
-            apnAlias: nil,
-            auth: "PAP",
-            protocolLabel: "IPv4 + IPv6",
-            attachAPN: nil,
-            fileName: "anten-samantel.mobileconfig",
-            resourceName: "anten-samantel",
-            profileUUID: "E7B68EF6-2FDA-46BC-B384-D05DB9D79428",
-            icon: "antenna.radiowaves.left.and.right",
-            accentHex: 0x3F51B5,
-            mcc: "432",
-            mnc: "10",
-            networkCode: nil,
-            bands: nil,
-            volte: nil,
-            ims: nil,
-            extra: nil
-        ),
-        CarrierProfile(
-            id: "aptel",
-            faName: "آپتل",
-            enName: "ApTel",
-            apn: "aptel",
-            apnAlias: nil,
-            auth: "PAP",
-            protocolLabel: "IPv4 + IPv6",
-            attachAPN: nil,
-            fileName: "anten-aptel.mobileconfig",
-            resourceName: "anten-aptel",
-            profileUUID: "EE5F1F2F-ADCB-4CC2-BE40-B7E5272C2FFA",
-            icon: "antenna.radiowaves.left.and.right",
-            accentHex: 0xEF6C00,
-            mcc: "432",
-            mnc: "02",
-            networkCode: nil,
-            bands: nil,
-            volte: nil,
-            ims: nil,
-            extra: nil
-        )
-    ]
+    /// فایل دادهٔ زندهٔ اپراتورها (از باندل اپ خوانده می‌شود)
+    static let database: CarrierDatabaseFile? = loadDatabase()
+
+    static let all: [CarrierProfile] = database?.carriers ?? []
+    static let otherNetworks: [NetworkRecord] = database?.otherNetworks ?? []
+
+    static var isLoaded: Bool { !all.isEmpty }
+
+    static var updatedAtFa: String {
+        database?.updatedAtFa ?? "—"
+    }
+
+    static var generatedAt: String {
+        database?.generatedAt ?? "—"
+    }
+
+    static var region: String {
+        database?.region ?? "ایران — MCC 432"
+    }
+
+    /// همهٔ منابع یکتا (برای نمایش در بخش «منبع داده‌ها»)
+    static var allSources: [CarrierSource] {
+        var seen = Set<String>()
+        var result: [CarrierSource] = []
+        for carrier in all {
+            for source in carrier.sourceList where !seen.contains(source.url) {
+                seen.insert(source.url)
+                result.append(source)
+            }
+        }
+        return result
+    }
 
     static func carrier(withID id: String) -> CarrierProfile? {
         all.first { $0.id == id }
@@ -200,5 +172,16 @@ enum CarrierCatalog {
         guard mcc.isEmpty || mcc == "432" else { return nil }
         guard let value = Int(mnc) else { return nil }
         return all.first { $0.mncNumber == value }
+    }
+
+    private static func loadDatabase() -> CarrierDatabaseFile? {
+        let url = Bundle.main.url(forResource: "Carriers", withExtension: "json")
+            ?? Bundle.main.url(forResource: "Carriers", withExtension: "json", subdirectory: "Resources")
+        guard let url,
+              let data = try? Data(contentsOf: url),
+              let file = try? JSONDecoder().decode(CarrierDatabaseFile.self, from: data) else {
+            return nil
+        }
+        return file
     }
 }

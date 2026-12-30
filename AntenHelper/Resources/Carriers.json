@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30",
+  "updatedAtFa": "۹ دی ۱۴۰۵ (۳۰ دسامبر ۲۰۲۶)",
+  "note": "این فایل تنها منبع دادهٔ اپراتورها در آنتن‌یار است و از آن، پروفایل‌های .mobileconfig در لحظه ساخته می‌شوند (ProfileBuilder). هیچ فایلی از ریپوی دیگری کپی نشده است.",
+  "carriers": [
+    {
+      "id": "mci",
+      "faName": "همراه اول",
+      "enName": "MCI · Hamrah Aval",
+      "operatorName": "Mobile Communications Company of Iran (MCI)",
+      "kind": "MNO",
+      "hostedOn": null,
+      "mcc": "432",
+      "mnc": "11",
+      "networkCode": "IRN11",
+      "apn": "mcinet",
+      "apnAlias": null,
+      "username": null,
+      "password": null,
+      "auth": "PAP",
+      "allowedProtocolMask": 3,
+      "protocolNote": "IPv4 + IPv6 (شبکه همراه اول IPv6 دارد؛ پروفایل هر دو را مجاز می‌کند)",
+      "attachAPN": null,
+      "attachAuth": null,
+      "imsAPN": "ims",
+      "volte": "فعال — کد *10*2451# (یا *10*7#)",
+      "bands": "LTE 900 / 1800 / 2100 / 2600 · TD-LTE 2300 · 5G 3500",
+      "technologies": "2G · 3G · 4G · 5G",
+      "icon": "antenna.radiowaves.left.and.right",
+      "accentHex": "159A6A",
+      "extra": "APN رسمی mcinet با احراز هویت PAP؛ نام کاربری/رمز خالی. برای VoLTE کد *10*2451# را بگیر و VoLTE Calls را روشن کن. APN یکسان برای 4G و 5G.",
+      "profileUUID": "969A9958-0B9E-46AB-9FC0-1C65BE97CB22",
+      "cellularUUID": "7079B8E2-DE07-4FEC-81F4-4C362A7C0521",
+      "updatedAt": "2026-12-30",
+      "sources": [
+        {
+          "title": "ویکی‌پدیا — Mobile network codes in ITU region 4xx (Iran) — به‌روزرسانی ۲۳ دسامبر ۲۰۲۶",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        },
+        {
+          "title": "Simvan — بهترین APN همراه اول برای 4G و 5G (شهریور ۱۴۰۵)",
+          "url": "https://simvan.ir/blog/56/%D8%A8%D9%87%D8%AA%D8%B1%DB%8C%D9%86-apn-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%A7%D9%88%D9%84-%DA%86%DB%8C%D8%B3%D8%AA-%D8%A2%D9%85%D9%88%D8%B2%D8%B4-%D8%AA%D9%86%D8%B8%DB%8C%D9%85-%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D9%86%D8%AA-4g-%D9%88-5g-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%A7%D9%88%D9%84/"
+        },
+        {
+          "title": "پیشخوانک — تنظیمات اینترنت همراه اول و VoLTE (خرداد ۱۴۰۵)",
+          "url": "https://pishkhanak.com/blog/mci-internet-settings-guide"
+        },
+        {
+          "title": "تکنوسان — فعال‌سازی VoLTE همراه اول، APN «ims» (دی ۱۴۰۵)",
+          "url": "https://technosun.ir/mag/what-is-volte/"
+        }
+      ]
+    },
+    {
+      "id": "irancell",
+      "faName": "ایرانسل",
+      "enName": "MTN Irancell",
+      "operatorName": "MTN Irancell Telecommunications Services Company",
+      "kind": "MNO",
+      "hostedOn": null,
+      "mcc": "432",
+      "mnc": "35",
+      "networkCode": "IRNMI",
+      "apn": "mtnirancell",
+      "apnAlias": null,
+      "username": null,
+      "password": null,
+      "auth": "PAP",
+      "allowedProtocolMask": 1,
+      "protocolNote": "IPv4 فقط — طبق بررسی IPv6 MTN ایرانسل، آیفون در ایران از IPv6 روی این شبکه پشتیبانی نمی‌کند؛ محدودکردن به IPv4 از قطعی دیتا جلوگیری می‌کند",
+      "attachAPN": "mtnirancell",
+      "attachAuth": "PAP",
+      "imsAPN": "ims",
+      "volte": "پیش‌فرض فعال است (Dec 2026: Supported)",
+      "bands": "LTE 900 / 1800 / 2100 / 2600 · TD-LTE 2300 / 3500 · 5G 3500",
+      "technologies": "2G · 3G · 4G · 5G",
+      "icon": "antenna.radiowaves.left.and.right",
+      "accentHex": "E0A100",
+      "extra": "هم APN داده و هم AttachAPN مقدار mtnirancell دارند (IPv4). VoLTE به‌صورت پیش‌فرض روی سیم‌کارت‌های USIM فعال است؛ اگر نبود APN «ims» را بررسی کن.",
+      "profileUUID": "AB367DDB-7EFE-4A31-B044-36E9161A1C1A",
+      "cellularUUID": "59279017-BFBE-4A4B-BCA1-EC201794F9FF",
+      "updatedAt": "2026-12-30",
+      "sources": [
+        {
+          "title": "ویکی‌پدیا — Mobile network codes in ITU region 4xx (Iran) — به‌روزرسانی ۲۳ دسامبر ۲۰۲۶",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        },
+        {
+          "title": "MCC-MNC.org — 432-35 MTN Irancell — به‌روزرسانی ۲۷ دسامبر ۲۰۲۶ (VoLTE: Supported)",
+          "url": "https://mcc-mnc.org/networks/432_35"
+        },
+        {
+          "title": "وبلاگ ایرانسل — فعال‌سازی VoLTE (آبان ۱۴۰۴)",
+          "url": "https://blog.irancell.ir/b/17582/phone-volte-settings"
+        },
+        {
+          "title": "ارائه RIPE — IPv6 Story in MTN-Irancell (به‌دلیل تحریم، آیفون در ایران IPv6 ندارد)",
+          "url": "https://www.ripe.net/participate/forms/uploads/fobi_plugins/file/capif-2-presentation-archive/IPv6%20Story%20-%20MTN%20Irancell%20-%20Abolfazl%20Najafi_5d06be33-8aaa-4df9-93ca-7a6ec0c6a6a5.pdf"
+        }
+      ]
+    },
+    {
+      "id": "rightel",
+      "faName": "رایتل",
+      "enName": "RighTel",
+      "operatorName": "Social Security Investment Co. (RighTel)",
+      "kind": "MNO",
+      "hostedOn": null,
+      "mcc": "432",
+      "mnc": "20",
+      "networkCode": "IRNTT",
+      "apn": "rightel",
+      "apnAlias": "RighTel",
+      "username": null,
+      "password": null,
+      "auth": "PAP",
+      "allowedProtocolMask": 3,
+      "protocolNote": "IPv4 + IPv6",
+      "attachAPN": null,
+      "attachAuth": null,
+      "imsAPN": null,
+      "volte": "ارائه می‌شود (VoLTE روی LTE)",
+      "bands": "LTE 1800 / 2100 · 5G (تهران، مشهد، شیراز)",
+      "technologies": "3G · 4G · 5G",
+      "icon": "antenna.radiowaves.left.and.right",
+      "accentHex": "7C4DFF",
+      "extra": "APN رسمی RighTel/rightel است و به بزرگی و کوچکی حروف حساس نیست. شبکه رایتل 2G ندارد و روی 3G/4G/5G کار می‌کند. سیم‌کارت‌های یوسیم رایتل برای 5G نیازی به تعویض ندارند.",
+      "profileUUID": "C2714117-A358-4E3F-B1AC-CB238C0F2E22",
+      "cellularUUID": "F6E11DA8-D2A6-4513-94CA-0A19894E7427",
+      "updatedAt": "2026-12-30",
+      "sources": [
+        {
+          "title": "ویکی‌پدیا — Mobile network codes in ITU region 4xx (Iran) — به‌روزرسانی ۲۳ دسامبر ۲۰۲۶",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        },
+        {
+          "title": "MCC-MNC.org — 432-20 RighTel (APN: rightel · RighTel-WAP برای MMS)",
+          "url": "https://mcc-mnc.org/networks/432_20"
+        },
+        {
+          "title": "پیشخوانک — آموزش کامل تنظیمات اینترنت رایتل (4G/5G) (بهمن ۱۴۰۴)",
+          "url": "https://pishkhanak.com/blog/rightel-internet-settings-configuration"
+        },
+        {
+          "title": "APN.how — Rightel APN settings",
+          "url": "https://apn.how/ir/rightel"
+        }
+      ]
+    },
+    {
+      "id": "shatel",
+      "faName": "شاتل موبایل",
+      "enName": "Shatel Mobile · 0998",
+      "operatorName": "شرکت توسعه ارتباطات همراه شاتل (TOSE-E ERTEBATAT HAMRAH SHATEL)",
+      "kind": "MVNO",
+      "hostedOn": "همراه اول · ایرانسل · رایتل (شبکه هوشمند)",
+      "mcc": "432",
+      "mnc": "08",
+      "networkCode": null,
+      "apn": "shatelmobile",
+      "apnAlias": null,
+      "username": "shatelmobile",
+      "password": null,
+      "auth": "PAP",
+      "allowedProtocolMask": 3,
+      "protocolNote": "IPv4 + IPv6",
+      "attachAPN": null,
+      "attachAuth": null,
+      "imsAPN": "SHM-IMS",
+      "volte": "ارائه می‌شود (IMS APN: SHM-IMS)",
+      "bands": "MVNO روی LTE/5G همراه اول، ایرانسل و رایتل · TD-LTE 2600 (MNC 50)",
+      "technologies": "2G · 4G · 5G (MVNO)",
+      "icon": "antenna.radiowaves.left.and.right",
+      "accentHex": "0097A7",
+      "extra": "طبق راهنمای رسمی iOS شاتل موبایل، هم APN و هم Username برابر shatelmobile است (رمز خالی). پروفایل رسمی IMS این اپراتور SHM-IMS است. Data Roaming را برای اتصال بهتر روشن نگه دار (هزینهٔ اضافه ندارد).",
+      "profileUUID": "AA74D73F-45B1-48BB-816D-AD44BF6F3E36",
+      "cellularUUID": "254971BE-3164-430B-991C-F752188C3781",
+      "updatedAt": "2026-12-30",
+      "sources": [
+        {
+          "title": "شاتل موبایل — راهنمای رسمی فعال‌سازی اینترنت در iOS (APN و Username: shatelmobile)",
+          "url": "https://shatelmobile.ir/setting/%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C-ios/"
+        },
+        {
+          "title": "شاتل موبایل — پرسش‌های متداول سیم‌کارت هوشمند (۱۴۰۵)",
+          "url": "https://shatelmobile.ir/faq-simcard/"
+        },
+        {
+          "title": "MCC-MNC.org — 432-08 Shatel Mobile — به‌روزرسانی ۴ سپتامبر ۲۰۲۶ (APN: shatelmobile · ims: SHM-IMS)",
+          "url": "https://mcc-mnc.org/networks/432_08"
+        },
+        {
+          "title": "ویکی‌پدیا — Mobile network codes in ITU region 4xx (Iran)",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        }
+      ]
+    },
+    {
+      "id": "samantel",
+      "faName": "سامانتل",
+      "enName": "Samantel · 09999",
+      "operatorName": "کیش سل پارس (Samantel Mobile)",
+      "kind": "MVNO",
+      "hostedOn": "رایتل (سراسری) · همراه اول (مناطق بدون پوشش رایتل)",
+      "mcc": "432",
+      "mnc": "10",
+      "networkCode": null,
+      "apn": "samantel",
+      "apnAlias": null,
+      "username": null,
+      "password": null,
+      "auth": "PAP",
+      "allowedProtocolMask": 3,
+      "protocolNote": "IPv4 + IPv6",
+      "attachAPN": null,
+      "attachAuth": null,
+      "imsAPN": null,
+      "volte": null,
+      "bands": "MVNO روی شبکه رایتل (LTE 1800/2100) · همراه اول",
+      "technologies": "3G · 4G (MVNO)",
+      "icon": "antenna.radiowaves.left.and.right",
+      "accentHex": "3F51B5",
+      "extra": "APN عمومی samantel بدون نام کاربری/رمز. پوشش سراسری روی رایتل و در مناطق کم‌پوشش روی همراه اول. برای دریافت تنظیمات خودکار، کد دستوری #5*9* را بگیر.",
+      "profileUUID": "2F412E56-156D-4D44-A9E1-D505B14D1EBC",
+      "cellularUUID": "3CDFFD56-56A2-4AB0-915B-E442647DE2F3",
+      "updatedAt": "2026-12-30",
+      "sources": [
+        {
+          "title": "سامانتل — پرسش‌های متداول (راهنمای تنظیمات اینترنت اندروید و iOS)",
+          "url": "https://samantel.ir/%D9%BE%D8%B1%D8%B3%D8%B4-%D9%87%D8%A7%DB%8C-%D9%85%D8%AA%D8%AF%D8%A7%D9%88%D9%84"
+        },
+        {
+          "title": "دیجیاتو — فعال‌سازی اینترنت سامانتل: آموزش دریافت تنظیمات (اسفند ۱۴۰۳)",
+          "url": "https://digiato.com/iran-technology-news/samantel-internet-activation-settings-setup-guide"
+        },
+        {
+          "title": "کلیک وام — سیم‌کارت سامانتل چیست (بهمن ۱۴۰۴)",
+          "url": "https://clickvam.com/%d8%b3%db%8c%d9%85%da%a9%d8%a7%d8%b1%d8%aa-%d8%b3%d8%a7%d9%85%d8%a7%d9%86%d8%aa%d9%84-%da%86%db%8c%d8%b3%d8%aa%d8%9f/"
+        },
+        {
+          "title": "ویکی‌پدیا — Mobile network codes in ITU region 4xx (Iran)",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        }
+      ]
+    },
+    {
+      "id": "aptel",
+      "faName": "آپتل",
+      "enName": "ApTel · 09991 / 09993",
+      "operatorName": "نگین ارتباطات آوا (Negin Ertebatat Ava) — ApTel/AzarTel",
+      "kind": "MVNO",
+      "hostedOn": "همراه اول · ایرانسل",
+      "mcc": "432",
+      "mnc": "02",
+      "networkCode": null,
+      "apn": "aptel",
+      "apnAlias": "ApTel",
+      "username": null,
+      "password": null,
+      "auth": "PAP",
+      "allowedProtocolMask": 3,
+      "protocolNote": "IPv4 + IPv6",
+      "attachAPN": null,
+      "attachAuth": null,
+      "imsAPN": null,
+      "volte": null,
+      "bands": "MVNO روی شبکه همراه اول و ایرانسل",
+      "technologies": "2G · 3G · 4G (MVNO)",
+      "icon": "antenna.radiowaves.left.and.right",
+      "accentHex": "EF6C00",
+      "extra": "APN رسمی «ApTel» است (به بزرگی و کوچکی حروف حساس نیست). سیم‌کارت آپتل روی شبکهٔ همراه اول و ایرانسل کار می‌کند؛ برای جابه‌جایی بین شبکه‌ها کد #5*99* را بگیر.",
+      "profileUUID": "B369C9BD-1815-40B3-8E97-F22E7D5A6835",
+      "cellularUUID": "D5529153-3ECB-4CDC-BF26-FCDF8801E3C6",
+      "updatedAt": "2026-12-30",
+      "sources": [
+        {
+          "title": "سایت رسمی آپتل — پرسش‌وپاسخ (پوشش روی ایرانسل و همراه اول · کد #5*99*)",
+          "url": "https://www.aptel.ir/"
+        },
+        {
+          "title": "ایساج — صفحه رسمی اپراتور آپتل و تنظیمات اینترنت iOS",
+          "url": "https://esaj.ir/aptel"
+        },
+        {
+          "title": "ویکی‌پدیا — Mobile network codes in ITU region 4xx (Iran) — 432-02 ApTel, AzarTel",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        }
+      ]
+    },
+    {
+      "id": "lotustel",
+      "faName": "لوتوس‌تل",
+      "enName": "LotusTel · 09990",
+      "operatorName": "پارسیان همراه لوتوس (Parsian Hamrah Lotus)",
+      "kind": "MVNO",
+      "hostedOn": "همراه اول",
+      "mcc": "432",
+      "mnc": "03",
+      "networkCode": null,
+      "apn": "lotustel",
+      "apnAlias": "mcinet",
+      "username": null,
+      "password": null,
+      "auth": "PAP",
+      "allowedProtocolMask": 3,
+      "protocolNote": "IPv4 + IPv6",
+      "attachAPN": null,
+      "attachAuth": null,
+      "imsAPN": null,
+      "volte": null,
+      "bands": "MVNO روی بستر همراه اول (2G/3G/4G/5G)",
+      "technologies": "2G · 3G · 4G · 5G (MVNO)",
+      "icon": "antenna.radiowaves.left.and.right",
+      "accentHex": "6D4C41",
+      "extra": "اپراتور مجازی روی بستر همراه اول با پیش‌شمارهٔ ۰۹۹۹۰. APN اختصاصی lotustel و APN جایگزین mcinet است. تازه‌تر از شش اپراتور قبلی به جدول اضافه شده است.",
+      "profileUUID": "4848072B-D6AC-4405-87C0-CB6BE1439DD6",
+      "cellularUUID": "4ADD8D0E-6262-4723-B9FC-E55A3240C012",
+      "updatedAt": "2026-12-30",
+      "sources": [
+        {
+          "title": "لوتوس‌تل — سایت رسمی (اپراتور مجازی روی بستر همراه اول، پیش‌شماره ۰۹۹۹۰)",
+          "url": "https://lotustel.ir/"
+        },
+        {
+          "title": "مای رند — راهنمای تنظیم سیم‌کارت لوتوس در iOS (APN: lotustel)",
+          "url": "https://www.myrond.com/blog/lotus-sim-card/"
+        },
+        {
+          "title": "شبکه‌چی — جدول APN اپراتورها (لوتوس‌تل: lotustel · APN 2: mcinet)",
+          "url": "https://shabakehchi.com/education/33742/how-to-change-apn-phone"
+        },
+        {
+          "title": "ویکی‌پدیا — Mobile network codes in ITU region 4xx (Iran) — 432-03 Parsian Hamrah Lotus",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        }
+      ]
+    }
+  ],
+  "otherNetworks": [
+    {
+      "id": "ariantel",
+      "faName": "آرین‌تل",
+      "enName": "Arian-Tel · 09998",
+      "mcc": "432",
+      "mnc": "06",
+      "kind": "MVNO",
+      "hostedOn": "همراه اول · ایرانسل · رایتل",
+      "note": "اپراتور مجازی فعال (پیش‌شماره ۰۹۹۹۸). APN عمومی فقط در یک صفحهٔ فروشنده «Ariantel» دیده شده؛ تا تأیید منبع دوم، پروفایل نصب‌شدنی برایش ساخته نمی‌شود.",
+      "sources": [
+        {
+          "title": "ویکی‌پدیا — MCC/MNC ایران (432-06 Ertebatat-e Arian Tel)",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        },
+        {
+          "title": "سیم‌کارت MVNO — راهنمای تنظیم APN (آرین‌تل: Ariantel)",
+          "url": "https://simcardmvno.ir/shopping-guide/750f13c8"
+        }
+      ]
+    },
+    {
+      "id": "smartcomm",
+      "faName": "اسمارت‌کام",
+      "enName": "Smart Comm · 09988",
+      "mcc": "432",
+      "mnc": "05",
+      "kind": "MVNO",
+      "hostedOn": "رایتل · همراه اول",
+      "note": "برند شرکت همراه هوشمند آینده (پیش‌شماره ۰۹۹۸۸). APN عمومی معتبر پیدا نشد؛ پروفایل ساخته نمی‌شود.",
+      "sources": [
+        {
+          "title": "ویکی‌پدیا — شماره‌های تلفن در ایران (اسمارت‌کام ۰۹۹۸۸)",
+          "url": "https://fa.wikipedia.org/wiki/%D8%B4%D9%85%D8%A7%D8%B1%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%AA%D9%84%D9%81%D9%86_%D8%AF%D8%B1_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86"
+        },
+        {
+          "title": "ویکی‌پدیا — MCC/MNC ایران (432-05 Smart Comm)",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        }
+      ]
+    },
+    {
+      "id": "fanap",
+      "faName": "فناپ موبایل",
+      "enName": "Fanap Mobile · 09992",
+      "mcc": "432",
+      "mnc": "04",
+      "kind": "MVNO",
+      "hostedOn": "رایتل · همراه اول",
+      "note": "Light MVNO گروه فناپ (پیش‌شماره ۰۹۹۹۲). APN عمومی معتبر پیدا نشد؛ پروفایل ساخته نمی‌شود.",
+      "sources": [
+        {
+          "title": "فناپ موبایل — سایت رسمی",
+          "url": "https://fanapmobile.ir/"
+        },
+        {
+          "title": "ویکی‌پدیا — MCC/MNC ایران (432-04 TOSE E FANAVARI ERTEBATAT NOVIN HAMRAH)",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        }
+      ]
+    },
+    {
+      "id": "talia",
+      "faName": "تالیا",
+      "enName": "Taliya · 0932",
+      "mcc": "432",
+      "mnc": "32",
+      "kind": "MVNO",
+      "hostedOn": "همراه اول",
+      "note": "اپراتور قدیمی شرکت مخابرات ایران (پیش‌شماره ۰۹۳۲) که امروز روی شبکهٔ همراه اول کار می‌کند؛ GSM 900/1800.",
+      "sources": [
+        {
+          "title": "ویکی‌پدیا — MCC/MNC ایران (432-32 Taliya)",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        }
+      ]
+    },
+    {
+      "id": "hiweb",
+      "faName": "های‌وب (آواسل)",
+      "enName": "HiWEB · Avacell",
+      "mcc": "432",
+      "mnc": "12",
+      "kind": "FWA/MVNO",
+      "hostedOn": null,
+      "note": "اینترنت ثابت بی‌سیم؛ LTE 800 / TD-LTE 2600. APN رایج hiweb.",
+      "sources": [
+        {
+          "title": "شبکه‌چی — APN های وب: hiweb",
+          "url": "https://shabakehchi.com/education/33742/how-to-change-apn-phone"
+        },
+        {
+          "title": "ویکی‌پدیا — MCC/MNC ایران (432-12 Avacell)",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        }
+      ]
+    },
+    {
+      "id": "mobinnet",
+      "faName": "مبین‌نت",
+      "enName": "Mobinnet",
+      "mcc": "432",
+      "mnc": "44",
+      "kind": "FWA",
+      "hostedOn": null,
+      "note": "TD-LTE 3500؛ APN رایج lte4mobinnet.",
+      "sources": [
+        {
+          "title": "شبکه‌چی — APN مبین‌نت: lte4mobinnet",
+          "url": "https://shabakehchi.com/education/33742/how-to-change-apn-phone"
+        },
+        {
+          "title": "ویکی‌پدیا — MCC/MNC ایران (432-44 Mobinnet)",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        }
+      ]
+    },
+    {
+      "id": "zitel",
+      "faName": "زی‌تل",
+      "enName": "Zi-Tel",
+      "mcc": "432",
+      "mnc": "45",
+      "kind": "FWA",
+      "hostedOn": null,
+      "note": "TD-LTE 3500 (فرابرد داده‌های ایرانیان).",
+      "sources": [
+        {
+          "title": "ویکی‌پدیا — MCC/MNC ایران (432-45 Zi-Tel)",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        }
+      ]
+    },
+    {
+      "id": "asiatech",
+      "faName": "آسیاتک",
+      "enName": "Asiatech",
+      "mcc": "432",
+      "mnc": "52",
+      "kind": "FWA",
+      "hostedOn": null,
+      "note": "اپراتور اینترنت ثابت؛ APN رایج asiatech.",
+      "sources": [
+        {
+          "title": "SIRJAN MODEM — APN آسیاتک: asiatech",
+          "url": "https://sirjanmodem.ir/post/36/%D8%AA%D9%86%D8%B8%DB%8C%D9%85%D8%A7%D8%AA-APN-%D9%85%D9%88%D8%AF%D9%85"
+        },
+        {
+          "title": "ویکی‌پدیا — MCC/MNC ایران (432-52 Asiatech)",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        }
+      ]
+    },
+    {
+      "id": "shatel-tdd",
+      "faName": "شاتل (TD-LTE)",
+      "enName": "Shatel · MNC 50",
+      "mcc": "432",
+      "mnc": "50",
+      "kind": "FWA",
+      "hostedOn": "شاتل",
+      "note": "کد دوم شاتل موبایل روی TD-LTE 2600.",
+      "sources": [
+        {
+          "title": "ویکی‌پدیا — MCC/MNC ایران (432-50 Shatel · TD-LTE 2600)",
+          "url": "https://en.wikipedia.org/wiki/Mobile_network_codes_in_ITU_region_4xx_(Asia)"
+        }
+      ]
+    },
+    {
+      "id": "kishcell",
+      "faName": "کیش‌سل‌پارس",
+      "enName": "Kish Cell Pars · 432-01",
+      "mcc": "432",
+      "mnc": "01",
+      "kind": "MVNO",
+      "hostedOn": "رایتل",
+      "note": "کد ۴۳۲-۰۱ (کیش سل پارس / سامانتل سابق). APN اختصاصی معتبر پیدا نشد.",
+      "sources": [
+        {
+          "title": "ITU Operational Bulletin 1260 — کدهای E.212 ایران (432 01 KISH CELL PARS)",
+          "url": "https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-OB.1260-2023-OAS-PDF-E.pdf"
+        }
+      ]
+    }
+  ],
+  "region": "ایران — MCC 432"
+}

@@ -456,7 +456,7 @@ struct DashboardView: View {
     }
 
     private var footerNote: some View {
-        Text("پروفایل‌ها از مخزن عمومی AmyraxVPN-Main/anten (iRegister 1.1) هستند. نصب پروفایل و هر تغییر تنظیمات شبکه فقط با تأیید خودت در iOS انجام می‌شود.")
+        Text("پروفایل‌ها را خود آنتن‌یار از دادهٔ زندهٔ اپراتورها (Carriers.json) می‌سازد. نصب پروفایل و هر تغییر تنظیمات شبکه فقط با تأیید خودت در iOS انجام می‌شود.")
             .font(.caption2)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)

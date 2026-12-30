@@ -18,14 +18,14 @@ struct AboutView: View {
                             )
                         Text("آنتن‌یار")
                             .font(.title2.weight(.bold))
-                        Text("AntenHelper · نسخهٔ ۱.۰.۰ (۱)")
+                        Text("AntenHelper · نسخهٔ ۱.۰.۱ (۲)")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity)
 
                     aboutBlock(title: "این اپ چه کار می‌کند؟", icon: "checkmark.circle.fill", lines: [
-                        "۶ پروفایل تمیز .mobileconfig اپراتورهای ایران را از سرور محلی 127.0.0.1 به Safari تحویل می‌دهد.",
+                        "۷ پروفایل .mobileconfig اپراتورهای ایران را در لحظه از روی دادهٔ زندهٔ اپراتورها می‌سازد و از سرور محلی 127.0.0.1 یا فایل‌ها به Safari/Settings تحویل می‌دهد.",
                         "وضعیت زندهٔ اتصال، فناوری رادیویی و سیم‌کارت را با NWPathMonitor و CoreTelephony نشان می‌دهد.",
                         "دیباگ هوشمند: تست هم‌زمان شبکهٔ داخلی ایران (دیجی‌کالا/آپارات) و مسیر بین‌الملل (Apple/Google/Cloudflare) و DNS.",
                         "تاریخچهٔ قطعی/بازیابی/تغییر شبکه و راهنمای گام‌به‌گام ریکاوری LTE + شورتکات هواپیما + چک‌لیست eSIM موقت (BetterRoaming)."
@@ -39,8 +39,8 @@ struct AboutView: View {
                     ])
 
                     aboutBlock(title: "منبع داده‌ها", icon: "doc.text.fill", lines: [
-                        "۶ پروفایل از مخزن عمومی AmyraxVPN-Main/anten — iRegister 1.1 (کامیت 54e5046).",
-                        "جدول اپراتورهای MCC 432 (PLMN، APN، VoLTE، IMS و باند LTE) بر پایهٔ داده‌های زندهٔ آذر/دی ۱۴۰۵.",
+                        "سازندهٔ اختصاصی آنتن‌یار (ProfileBuilder) روی فایل دادهٔ زندهٔ Carriers.json — بدون کپی از هیچ ریپوی دیگری.",
+                        "جدول اپراتورهای MCC 432 (PLMN، APN، AttachAPN/YoMo، VoLTE، IMS و باند LTE) با ذکر منبع در خود اپ — به‌روزرسانی آذر/دی ۱۴۰۵.",
                         "روش eSIM موقت BetterRoaming از گزارش‌های میدانی آبان/آذر ۱۴۰۵؛ ماندگاری روی همهٔ مدل‌ها تضمین‌شده نیست."
                     ])
 
